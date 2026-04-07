@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FiveM GUIDE | Das Portal 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #020305; color: #fff; overflow-x: hidden; }
+
+        .page-content { display: none; animation: fadeIn 0.5s ease-out forwards; }
+        .active-page { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .hero-glow-sphere {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 700px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(59,130,246,0.18) 0%, rgba(59,130,246,0) 75%);
+            filter: blur(90px);
+            z-index: 0;
+            pointer-events: none;
+            animation: pulseGlow 10s infinite ease-in-out;
+        }
+        @keyframes pulseGlow {
+            0%,100%{opacity:0.5;transform:translate(-50%,-50%) scale(1);}
+            50%{opacity:0.9;transform:translate(-50%,-50%) scale(1.1);}
+        }
+
+        .card-gradient {
+            background: linear-gradient(145deg, rgba(15,17,26,0.4) 0%, rgba(10,11,16,0.8) 100%);
+            border:1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+            position:relative;
+            overflow:hidden;
+        }
+        .card-gradient:hover { border-color: rgba(59,130,246,0.4); transform:translateY(-5px); box-shadow:0 20px 40px -15px rgba(0,0,0,0.7);}
+        .rank-number { font-size:5rem; opacity:0.05; position:absolute; right:10px; top:-10px; font-weight:900; transition:opacity 0.3s;}
+        .card-gradient:hover .rank-number { opacity:0.15; color:#3b82f6; }
+
+        .nav-btn { cursor:pointer; transition:all 0.3s; border-bottom:2px solid transparent; padding-bottom:4px;}
+        .nav-btn.active { color:#3b82f6; border-color:#3b82f6;}
+
+        .download-btn { background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); transition: all 0.3s ease; text-decoration:none; text-align:center; }
+        .download-btn:hover { background: #3b82f6; border-color:#3b82f6; color:white; }
+
+        /* FAQ & Tipps & Tricks Dropdown Styles */
+        .faq-item, .tip-item {
+            margin-bottom: 1rem;
+        }
+        .faq-item button, .tip-item button {
+            width: 100%;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            background-color: #111218;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .faq-item button:hover, .tip-item button:hover {
+            background-color: #1e1e2a;
+        }
+        .faq-item p, .tip-item p {
+            padding: 0.75rem 1rem;
+            background-color: #111218;
+            margin-top: 0.5rem;
+            border-radius: 0.5rem;
+            display: none;
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="fixed top-0 w-full z-50 bg-[#020305]/90 backdrop-blur-xl border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 py-6 flex justify-between items-center flex-wrap">
+        <div class="text-2xl font-black italic tracking-tighter text-blue-500">FIVEM<span class="text-white">GUIDE</span></div>
+        <div class="flex gap-6 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 flex-wrap">
+            <span onclick="showPage('home')" class="nav-btn active" id="btn-home">Startseite</span>
+            <span onclick="showPage('what')" class="nav-btn" id="btn-what">Was ist FiveM?</span>
+            <span onclick="showPage('start')" class="nav-btn" id="btn-start">Start Guide</span>
+            <span onclick="showPage('servers')" class="nav-btn" id="btn-servers">Top Server</span>
+            <span onclick="showPage('rules')" class="nav-btn" id="btn-rules">Regeln & RP</span>
+            <span onclick="showPage('faq')" class="nav-btn" id="btn-faq">FAQ</span>
+        </div>
+    </div>
+</nav>
+
+<div class="pt-40 pb-20 px-6 max-w-7xl mx-auto">
+
+    <!-- HOME -->
+    <div id="page-home" class="page-content active-page relative min-h-[60vh] flex flex-col justify-center">
+        <div class="hero-glow-sphere"></div>
+        <div class="text-center mb-20 relative z-10">
+            <span class="text-blue-500 font-bold tracking-widest text-[10px] uppercase mb-4 block">Willkommen im Jahr 2026</span>
+            <h1 class="text-6xl md:text-8xl font-black mb-8 leading-none">ENDECKE DIE WELT VON <br><span class="text-blue-500 italic">FIVEM</span></h1>
+            <p class="text-gray-400 max-w-2xl mx-auto text-lg leading-relaxed">
+                Tob dich hier aus. Schau dir alles in Ruhe an.
+            </p>
+        </div>
+    </div>
+
+    <!-- WAS IST FIVEM -->
+    <div id="page-what" class="page-content">
+        <h2 class="text-4xl font-black mb-6 uppercase italic">Was ist FiveM?</h2>
+        <p class="text-gray-400 mb-4">FiveM ist eine Multiplayer-Modifikation für GTA V, die es ermöglicht, auf speziellen Servern individuell gestaltetes Roleplay zu spielen.</p>
+        <p class="text-gray-400 mb-4">GTA V ist ein Open-World-Spiel von Rockstar Games, das als Grundlage dient.</p>
+        <p class="text-gray-400 mb-4">Unterschied zu normalem GTA Online: FiveM erlaubt private Server, Mods und stark angepasste Spielerlebnisse.</p>
+    </div>
+
+    <!-- START GUIDE -->
+    <div id="page-start" class="page-content">
+        <h2 class="text-4xl font-black mb-6 uppercase italic">Start Guide</h2>
+        <p class="text-gray-400 mb-6">Alles, was du brauchst, um loszulegen:</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- GTA V -->
+            <div class="card-gradient p-10 rounded-3xl flex flex-col justify-between">
+                <div class="flex items-center gap-6 mb-6">
+                    <div class="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center">
+                        <i class="fab fa-steam text-3xl text-blue-500"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-xl italic uppercase">GTA V (Original)</h4>
+                        <p class="text-sm text-gray-500">Ohne Basis-Spiel kein FiveM.</p>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <a href="https://store.steampowered.com/app/271590/Grand_Theft_Auto_V/" target="_blank" class="download-btn flex-1 py-3 rounded-xl text-xs font-bold uppercase tracking-widest">Steam</a>
+                    <a href="https://store.epicgames.com/de/p/grand-theft-auto-v" target="_blank" class="download-btn flex-1 py-3 rounded-xl text-xs font-bold uppercase tracking-widest">Epic Games</a>
+                </div>
+            </div>
+            <!-- Teamspeak -->
+            <div class="card-gradient p-10 rounded-3xl flex flex-col justify-between">
+                <div class="flex items-center gap-6 mb-6">
+                    <div class="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center">
+                        <i class="fas fa-microphone-lines text-3xl text-blue-500"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-xl italic uppercase">Teamspeak 3</h4>
+                        <p class="text-sm text-gray-500">Wird für SaltyChat benötigt.</p>
+                    </div>
+                </div>
+                <a href="https://www.teamspeak.com/de/downloads/#client" target="_blank" class="download-btn w-full py-3 rounded-xl text-xs font-bold uppercase tracking-widest">Teamspeak Client Download</a>
+            </div>
+            <!-- FiveM -->
+            <div class="card-gradient p-10 rounded-3xl flex flex-col justify-between border-l-2 border-blue-600">
+                <div class="flex items-center gap-6 mb-6">
+                    <div class="w-16 h-16 bg-blue-600/20 rounded-2xl flex items-center justify-center shadow-[0_0_20px_rgba(59,130,246,0.3)]">
+                        <i class="fas fa-rocket text-3xl text-blue-500"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-xl italic uppercase">FiveM Client</h4>
+                        <p class="text-sm text-gray-500 italic">Der offizielle Launcher.</p>
+                    </div>
+                </div>
+                <a href="https://fivem.net/" target="_blank" class="bg-blue-600 hover:bg-blue-700 w-full py-4 rounded-xl text-xs font-bold uppercase tracking-widest shadow-lg shadow-blue-500/20">Jetzt FiveM herunterladen</a>
+            </div>
+            <!-- SaltyChat -->
+            <div class="card-gradient p-10 rounded-3xl flex flex-col justify-between">
+                <div class="flex items-center gap-6 mb-6">
+                    <div class="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center">
+                        <i class="fas fa-plug text-3xl text-blue-500"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-xl italic uppercase">SaltyChat Plugin</h4>
+                        <p class="text-sm text-gray-500">Das Voice-Plugin für TS3.</p>
+                    </div>
+                </div>
+                <a href="https://five-rp.de/tools/saltychat-download" target="_blank" class="download-btn w-full py-3 rounded-xl text-xs font-bold uppercase tracking-widest">SaltyChat Download</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOP SERVER -->
+    <div id="page-servers" class="page-content">
+        <h2 class="text-4xl font-black mb-6 uppercase italic">Top 10 Server</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="server-list"></div>
+    </div>
+
+    <!-- REGELN & RP -->
+    <div id="page-rules" class="page-content">
+        <h2 class="text-4xl font-black mb-6 uppercase italic">Regeln & Roleplay</h2>
+        <p class="text-gray-400 mb-4">1.Fail-RP: Du handelst völlig unrealistisch. (Beispiel: Du überschlägst dich mit dem Auto 10-mal, steigst aus und rennst einfach weiter, als wäre nichts passiert).</p>
+        <p class="text-gray-400 mb-4">2.RDM (Random Deathmatch): Du tötest einen anderen Spieler ohne jeglichen RP-Hintergrund oder vorherige Interaktion.</p>
+        <p class="text-gray-400 mb-4">3.VDM (Vehicle Deathmatch): Du nutzt dein Fahrzeug als Waffe, um andere absichtlich zu überfahren oder auszuschalten.</p>
+        <p class="text-gray-400 mb-4">4.Combat Logging: Du verlässt das Spiel absichtlich (Alt+F4), um einer RP-Situation (z. B. einer Verhaftung oder einem Raub) zu entkommen.</p>
+         <p class="text-gray-400 mb-4">5.Metagaming: Du nutzt Informationen, die du außerhalb des Spiels erfahren hast (z. B. aus einem Twitch-Stream oder Discord), für deinen Charakter im Spiel.</p>
+         <p class="text-gray-400 mb-4">6.Power-RP: Du zwingst einem anderen Spieler eine Handlung auf, gegen die er sich nicht wehren kann. (Beispiel: "/me schneidet ihm die Zunge ab" – ohne dem anderen eine Chance zur Reaktion zu lassen).</p>
+         <p class="text-gray-400 mb-4">7.OOC (Out of Character): Im Spiel wird nur als Charakter gesprochen. Über private Dinge oder Server-Probleme redet man nur im "OOC-Chat" (meist per Befehl /ooc).</p>
+         <p class="text-gray-400 mb-4">8.New Life Rule (NLR): Wenn du stirbst und im Krankenhaus aufwachst, hat dein Charakter alles vergessen, was zu seinem Tod geführt hat. Du darfst dich nicht an den Tätern rächen.</p>
+         <p class="text-gray-400 mb-4">9.Das höchste Gut: Du musst dein Leben im RP immer so schützen, als wäre es dein echtes. Wenn drei Leute eine Waffe auf dich richten, spielst du keine „Rambo“-Aktion, sondern ergibst dich.</p>
+         <p class="text-gray-400 mb-4">10.Safezones: Orte wie Krankenhäuser oder Polizeistationen sind oft Tabu-Zonen für Überfälle oder Schießereien.</p>
+         <p class="text-gray-400 mb-4">11.IC (In Character): Alles, was dein Charakter sagt, tut und weiß.</p>
+         <p class="text-gray-400 mb-4">12.Schusscall: Bevor du schießt, muss es im RP meist eine deutliche verbale Drohung oder einen triftigen Grund geben (je nach Server-Regeln).</p>
+    </div>
+
+
+    <!-- FAQ --> <div id="page-faq" class="page-content"> <h2 class="text-4xl font-black mb-6 uppercase italic">FAQ</h2> <div class="faq-item"> <button onclick="toggleDrop(this)">Warum startet FiveM nicht? <i class="fas fa-chevron-down"></i></button> <p>Meistens liegt es an einem blockierenden Antiviren-Programm oder einer Firewall. FiveM wird oft fälschlicherweise als Bedrohung erkannt. Ein weiterer Grund kann eine fehlende oder veraltete GTA V-Version sein. Stelle sicher, dass GTA V mindestens einmal im Singleplayer gestartet wurde, bevor du FiveM nutzt. </div> <div class="faq-item"> <button onclick="toggleDrop(this)">Warum laggt es? <i class="fas fa-chevron-down"></i></button> <p>Das sind oft Netzwerk-Lags (Desync). Wenn die Server-CPU überlastet ist oder deine Internetverbindung schwankt, bewegen sich andere Spieler ruckartig. Auch eine langsame Festplatte (HDD) kann "Nachladeruckler" verursachen; FiveM sollte unbedingt auf einer SSD installiert sein. Reduziere Grafikeinstellungen, prüfe deine Internetverbindung und Mods. </div> <div class="faq-item"> <button onclick="toggleDrop(this)">Warum werde ich ständig vom Server gekickt?<i class="fas fa-chevron-down"></i></button> <p>Dafür gibt es meist drei Gründe: Ping: Deine Internetverbindung ist zu instabil. Fehlendes Programm: Viele Server erfordern, dass TeamSpeak (mit SaltyChat/TokoVOIP-Plugin) oder Discord im Hintergrund offen sind. Whitelist: Du bist noch nicht für den Server freigeschaltet und musst dich erst im Discord des Servers vorstellen. </div> <div class="faq-item"> <button onclick="toggleDrop(this)">Brauche ich GTA V unbedingt auf Steam? <i class="fas fa-chevron-down"></i></button> <p>Es ist völlig egal, ob du GTA V bei Steam, im Epic Games Store oder direkt im Rockstar Launcher besitzt. FiveM erkennt alle legalen Versionen. Du musst lediglich einen Account bei der jeweiligen Plattform haben und angemeldet sein. </div> <div class="faq-item"> <button onclick="toggleDrop(this)">verschwindet manchmal der Boden (Texturverlust)? <i class="fas fa-chevron-down"></i></button> <p>Dein PC kommt mit dem Laden der (oft unoptimierten) Mod-Daten nicht hinterher. Stell die "Texturbudget-Erhöhung" (Extended Texture Budget) in den FiveM-Grafikeinstellungen höher. Das erlaubt dem Spiel, mehr Grafikspeicher für Mods zu nutzen. </div> <div class="faq-item"> <button onclick="toggleDrop(this)">Was bedeutet die Fehlermeldung "Global Ban"? <i class="fas fa-chevron-down"></i></button> <p>Das ist die Höchststrafe von den FiveM-Entwicklern selbst. Du wurdest beim Cheaten erwischt. Diese Sperren sind hardwaregebunden und lassen sich nicht durch einen neuen Account umgehen. Sie halten meist zwischen 14 Tagen und einer dauerhaften Sperre an. </div> <div class="faq-item"> <button onclick="toggleDrop(this)">Warum höre ich die anderen Spieler nicht (oder sie mich nicht)? <i class="fas fa-chevron-down"></i></button> <p>FiveM nutzt oft externe Voice-Plugins. Prüfe, ob in den GTA-Einstellungen der In-Game-Voice-Chat aktiviert ist. Wenn der Server SaltyChat nutzt, checke, ob dein TeamSpeak-Plugin auf dem neuesten Stand ist und dein Mikrofon dort richtig erkannt wird. </div> <div class="faq-item"> <button onclick="toggleDrop(this)">Warum dauert das Laden auf einen Server so lange? <i class="fas fa-chevron-down"></i></button> <p>Beim ersten Joinen muss FiveM alle Custom-Inhalte des Servers (Autos, Kleidung, Maps) herunterladen. Je nach Server können das mehrere Gigabyte sein. Beim zweiten Mal geht es deutlich schneller, da die Daten im Cache gespeichert werden. </div> <div class="faq-item"> <button onclick="toggleDrop(this)">Kann ich mit einer gecrackten GTA-Version spielen? <i class="fas fa-chevron-down"></i></button> <p>FiveM überprüft beim Start, ob du eine legale Lizenz besitzt. Gecrackte Versionen funktionieren nicht und führen dazu, dass der Client den Start verweigert. </div>
+
+
+</div>
+
+<script>
+    function showPage(pageId){
+        document.querySelectorAll('.page-content').forEach(p=>p.classList.remove('active-page'));
+        document.getElementById('page-'+pageId).classList.add('active-page');
+        document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+        document.getElementById('btn-'+pageId)?.classList.add('active');
+        window.scrollTo(0,0);
+        if(pageId==='servers') renderTop10();
+    }
+
+    function renderTop10(){
+        const list = document.getElementById('server-list');
+        if(list.children.length>0) return;
+        const servers=[
+            {name:"NARCO CITY",type:"RP Einreise",players:"1300+",dc:"https://discord.gg/narcocity"},
+            {name:"CORLEONE CITY",type:"RP Einreise",players:"800+",dc:"https://discord.gg/corleone"},
+            {name:"STRADARP",type:"RP Einreise",players:"500+",dc:"https://discord.gg/strada-roleplay"},
+            {name:"HIGHLIFE",type:"DC Whitelist",players:"500+",dc:"https://discord.gg/highlife-rp"},
+            {name:"NRW ROLEPLAY",type:"RP Einreise",players:"400+",dc:"https://discord.gg/nrwrp"},
+            {name:"X-ROLEPLAY",type:"RP Einreise",players:"300+",dc:"https://discord.gg/x-reoleplay"},
+            {name:"PRUDA ROLEPLAY",type:"RP Einreise",players:"400+",dc:"https://discord.gg/pruda"},
+            {name:"FINAL CITY",type:"RP Einreise",players:"500+",dc:"https://discord.gg/finalcity"},
+            {name:"RETRO ROLEPLAY",type:"RP Einreise",players:"700+",dc:"https://discord.gg/retrorp"},
+            {name:"LATENIGHTV",type:"RP Einreise",players:"600+",dc:"https://discord.gg/latenightv"}
+        ];
+        list.innerHTML = servers.map((s,i)=>`
+            <div class="card-gradient p-8 rounded-3xl">
+                <span class="rank-number">${(i+1).toString().padStart(2,'0')}</span>
+                <div class="relative z-10">
+                    <span class="text-[10px] font-black uppercase tracking-widest text-blue-500 bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">${s.type}</span>
+                    <h3 class="text-2xl font-black mt-4 italic uppercase tracking-tighter">${s.name}</h3>
+                    <div class="flex items-center gap-2 mt-2 mb-8">
+                        <span class="w-1.5 h-1.5 bg-green-500 rounded-full shadow-[0_0_8px_#10b981]"></span>
+                        <span class="text-gray-500 text-xs font-bold uppercase tracking-widest">${s.players} Spieler</span>
+                    </div>
+                    <a href="${s.dc}" target="_blank" class="flex items-center justify-center gap-3 bg-[#5865F2] hover:bg-[#4752c4] text-white py-4 rounded-2xl font-black text-xs uppercase tracking-widest transition-all">
+                        <i class="fab fa-discord text-lg"></i> Discord
+                    </a>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function toggleDrop(btn){
+        const p = btn.nextElementSibling;
+        if(p.style.display === "block") p.style.display = "none";
+        else p.style.display = "block";
+    }
+</script>
+
+</body>
+</html>
